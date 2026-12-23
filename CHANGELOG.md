@@ -18,7 +18,7 @@ Each release entry should explain:
 
 ### Changed
 
-- Nothing yet.
+- Matched the red heart in the app footer to the public landing page in `web/static/index.html`. Updated the footer assertion in `tests/test_web_api.py`.
 
 ### Verified
 

@@ -83,7 +83,7 @@ def test_root_serves_landing_with_sign_in_to_app(client: TestClient) -> None:
 def test_index_renders_app_version(client: TestClient) -> None:
     r = client.get("/app")
     assert r.status_code == 200
-    assert "made with &hearts; by Roman A. Proskurnin" in r.text
+    assert 'made with <span class="heart">♥</span> by Roman A. Proskurnin' in r.text
     assert f"v{APP_VERSION}" in r.text
     assert 'id="app-version"' not in r.text
     assert "__APP_VERSION__" not in r.text
