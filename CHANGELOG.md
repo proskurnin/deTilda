@@ -18,11 +18,25 @@ Each release entry should explain:
 
 ### Changed
 
-- Matched the red heart in the app footer to the public landing page in `web/static/index.html`. Updated the footer assertion in `tests/test_web_api.py`.
+- Nothing yet.
 
 ### Verified
 
 - Nothing yet.
+
+## 5.8.1 - 2026-12-23
+
+### Changed
+
+- Matched the red heart in the app footer to the public landing page in `web/static/index.html`. Updated the footer assertion in `tests/test_web_api.py`.
+
+### Fixed
+
+- Docker build: `python:3.13-slim` moved to Debian 13 (trixie) and no longer ships `libatomic1`, so `python -m playwright install --with-deps chromium` failed with `libatomic.so.1: cannot open shared object file` (staging deploy of 23.12.2026 failed on this step). The `Dockerfile` now installs `libatomic1` before Playwright.
+
+### Verified
+
+- Docker build: reproduced the failure with the old `Dockerfile` on `python:3.13-slim` (Debian 13); with the fix the image builds, Playwright Chromium launches headless inside it, `python -m pytest tests/ -q` passes in the image (308 passed, 1 skipped), and the container serves `/health` (5.8.0) and `/app` with the red-heart footer.
 
 ## 5.8.0 - 2026-10-22
 
