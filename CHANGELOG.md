@@ -18,6 +18,16 @@ Each release entry should explain:
 
 ### Changed
 
+- Nothing yet.
+
+### Verified
+
+- Nothing yet.
+
+## 5.8.1 - 2026-12-23
+
+### Changed
+
 - Matched the red heart in the app footer to the public landing page in `web/static/index.html`. Updated the footer assertion in `tests/test_web_api.py`.
 
 ### Fixed
